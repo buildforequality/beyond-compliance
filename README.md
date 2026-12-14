@@ -6,7 +6,9 @@ The site distinguishes the historical record from present-day interpretation. It
 
 ## View the site
 
-Open `index.html` in a browser, or serve the repository locally:
+The learning site is published on GitHub Pages: <https://buildforequality.github.io/beyond-compliance/>.
+
+To preview it locally, open `index.html` in a browser, or serve the repository:
 
 ```sh
 python3 -m http.server 8000
