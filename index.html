@@ -166,39 +166,125 @@
 
       <section class="exercise-section" id="exercise" aria-labelledby="exercise-title">
         <div class="exercise-heading">
-          <p class="section-kicker"><span class="section-number">03</span><span class="label exercise-label">A fictional risk exercise</span></p>
-          <span class="exercise-time">2 MIN · NO SCORE</span>
+          <p class="section-kicker"><span class="section-number">03</span><span class="label exercise-label">Facilitated tabletop</span></p>
+          <span class="exercise-time">15–20 MIN · NO SCORE</span>
         </div>
-        <div class="exercise-grid">
-          <div class="exercise-prompt">
-            <h2 id="exercise-title">A warning lands<br>before launch.</h2>
-            <p>Your team is preparing an AI-assisted invoice-screening tool for a wider rollout tomorrow. In pilot use, reviewers report that it repeatedly misses a recently added supplier format. The alert is low-confidence, the evidence is incomplete, and the launch checklist is green.</p>
-            <p class="fiction-note"><span aria-hidden="true">✳</span> This is a fictional scenario. It does not describe the Titanic or any real organization.</p>
+        <div class="exercise-intro">
+          <div>
+            <h2 id="exercise-title">Practice the decision<br>before it is urgent.</h2>
+            <p>Run a short cross-functional exercise around an AI-assisted invoice workflow. At each turn, make a decision, assign an accountable role, and define the evidence or trigger that changes what happens next.</p>
           </div>
-          <form class="exercise-form" id="scenario-form">
-            <fieldset>
-              <legend>What would you do next?</legend>
-              <label class="choice">
-                <input type="radio" name="decision" value="pause">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-copy"><strong>Pause the wider rollout.</strong> Assign an independent review, define a test for the affected format, and set a named go/no-go owner.</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="decision" value="monitor">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-copy"><strong>Proceed with limits.</strong> Keep the pilot small, add a manual review path, and set explicit stop conditions while investigating.</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="decision" value="launch">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-copy"><strong>Keep the launch date.</strong> Record the warning and review it after more production data is available.</span>
-              </label>
-            </fieldset>
-            <button class="button" type="submit">See the reflection <span aria-hidden="true">→</span></button>
-            <p class="form-hint" id="form-hint">Choose an option to continue. There is no score.</p>
-            <div class="scenario-feedback" id="scenario-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
-          </form>
+          <aside class="fiction-note">
+            <span aria-hidden="true">✳</span>
+            <p><strong>Facilitator note</strong>This is a fictional teaching scenario—not historical evidence or an incident report. Use roles, not personal or confidential data. Decisions stay in this page until you export them; nothing is sent to a server.</p>
+          </aside>
         </div>
+
+        <details class="facilitator-guide">
+          <summary>
+            <span>Facilitator prep and flow</span>
+            <span class="guide-time">15–20 MIN</span>
+          </summary>
+          <div class="guide-steps">
+            <div><strong>Before · 3 min</strong><p>Invite the process owner, frontline operator, technology owner, and risk or compliance partner as relevant. Bring the real escalation path; keep sensitive records out of this exercise.</p></div>
+            <div><strong>During · 10–12 min</strong><p>Read each inject aloud. Give the group a few minutes to decide, surface disagreement, and name the evidence that would change its response. Record an accountable role, not just a team.</p></div>
+            <div><strong>After · 3–5 min</strong><p>Review dates and stop triggers with the people who own them. Export the draft and transfer agreed actions into your approved operational tracking system.</p></div>
+          </div>
+        </details>
+
+        <form class="setup-panel" id="tabletop-setup">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">SET THE ROOM</p>
+              <h3>Give the exercise real context</h3>
+            </div>
+            <span class="step-badge">01 <span>OF 02</span></span>
+          </div>
+          <div class="setup-grid">
+            <label class="field-label" for="context-team">Team or business unit
+              <input class="exercise-input" id="context-team" name="team" maxlength="60" required placeholder="e.g. Finance operations">
+            </label>
+            <label class="field-label" for="context-service">Service or process
+              <input class="exercise-input" id="context-service" name="service" maxlength="70" required placeholder="e.g. Invoice screening">
+            </label>
+            <label class="field-label" for="context-facilitator">Facilitator role
+              <input class="exercise-input" id="context-facilitator" name="facilitator" maxlength="60" required placeholder="e.g. Risk lead">
+            </label>
+            <label class="field-label" for="context-owner">Decision authority role
+              <input class="exercise-input" id="context-owner" name="decisionOwner" maxlength="60" required placeholder="Who can pause or resume it?">
+            </label>
+            <label class="field-label" for="context-impact">Primary impact if it fails
+              <select class="exercise-input" id="context-impact" name="impact">
+                <option value="Delayed or incorrect payments">Delayed or incorrect payments</option>
+                <option value="Customer or supplier harm">Customer or supplier harm</option>
+                <option value="Regulatory or contractual exposure">Regulatory or contractual exposure</option>
+                <option value="Operational disruption">Operational disruption</option>
+                <option value="Other business impact">Other business impact</option>
+              </select>
+            </label>
+          </div>
+          <button class="button" type="submit">Start the tabletop <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section class="tabletop-session" id="tabletop-session" aria-labelledby="stage-title" hidden>
+          <div class="session-bar">
+            <div class="session-context" id="session-context"></div>
+            <button class="subtle-button" id="end-session" type="button">End exercise</button>
+          </div>
+          <ol class="stage-progress" id="stage-progress" aria-label="Exercise progress"></ol>
+          <article class="inject-card">
+            <p class="inject-time" id="stage-time"></p>
+            <h3 id="stage-title" tabindex="-1"></h3>
+            <p class="inject-situation" id="stage-situation"></p>
+            <p class="inject-impact"><strong>Consider:</strong> <span id="stage-impact"></span></p>
+          </article>
+          <form class="decision-form" id="decision-form">
+            <fieldset class="decision-fieldset">
+              <legend>What does the team decide now?</legend>
+              <div id="decision-choices"></div>
+            </fieldset>
+            <div class="choice-guidance" id="choice-guidance" role="status" aria-live="polite" hidden></div>
+            <div class="decision-controls">
+              <label class="field-label" for="decision-owner">Accountable role
+                <input class="exercise-input" id="decision-owner" name="owner" maxlength="60" required placeholder="One role that owns the next step">
+              </label>
+              <label class="field-label" for="decision-checkpoint">Review by
+                <input class="exercise-input" id="decision-checkpoint" name="checkpoint" type="date" required>
+              </label>
+              <label class="field-label decision-trigger" for="decision-trigger">Evidence, stop condition, or escalation trigger
+                <input class="exercise-input" id="decision-trigger" name="trigger" maxlength="180" required placeholder="What changes the decision? Be specific.">
+              </label>
+              <label class="field-label decision-trigger" for="decision-concern">Unresolved concern or dissent <span class="optional">(optional)</span>
+                <textarea class="exercise-input decision-concern" id="decision-concern" name="concern" maxlength="180" rows="2" placeholder="What remains uncertain or disputed?"></textarea>
+              </label>
+            </div>
+            <div class="decision-submit-row">
+              <p class="form-hint" id="decision-hint">No score: focus on the trade-off, owner, and trigger.</p>
+              <button class="button" id="record-decision" type="submit">Record decision <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tabletop-summary" id="tabletop-summary" aria-labelledby="summary-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">EXERCISE COMPLETE</p>
+              <h3 id="summary-title" tabindex="-1">Decisions and follow-through</h3>
+            </div>
+            <span class="step-badge">03 <span>DECISIONS</span></span>
+          </div>
+          <div id="summary-context" class="summary-context"></div>
+          <ol id="decision-log" class="decision-log"></ol>
+          <div class="summary-actions">
+            <p>Export this action record and move it into your organization’s approved tracking system. Review owners and dates with the people responsible.</p>
+            <div class="summary-buttons">
+              <button class="secondary-button" id="print-summary" type="button">Print</button>
+              <button class="button" id="export-summary" type="button">Download action record <span aria-hidden="true">↓</span></button>
+              <button class="subtle-button" id="restart-session" type="button">Run again</button>
+            </div>
+          </div>
+        </section>
+
         <div class="exercise-footer">
           <span>THE TAKEAWAY</span>
           <p>Resilience is the ability to respond when reality does not fit the plan.</p>
